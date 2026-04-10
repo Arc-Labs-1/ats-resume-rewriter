@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATS Resume Rewriter — Built for India's Job Market | Arc Labs</title>
+  <meta name="description" content="Free ATS resume rewriter for Indian job seekers. Optimize for Naukri FastForward, TCS iBegin, Infosys, HDFC Bank. Hindi/English toggle. No login required.">
+  <meta property="og:title" content="ATS Resume Rewriter — Built for India's Job Market">
+  <meta property="og:description" content="Paste your resume + job description. Get it rewritten for Indian ATS systems in seconds. Free. No login.">
+  <meta property="og:image" content="https://arclabs.dev/og-ats.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #111118;
+      --bg-card: #16161e;
+      --bg-input: #1a1a24;
+      --bg-hover: #1e1e2a;
+      --border: #2a2a3a;
+      --border-focus: #4f46e5;
+      --text-primary: #f0f0f5;
+      --text-secondary: #9090aa;
+      --text-muted: #555568;
+      --accent: #4f46e5;
+      --accent-hover: #6366f1;
+      --accent-glow: rgba(79, 70, 229, 0.15);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.1);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.1);
+      --error: #ef4444;
+      --error-bg: rgba(239, 68, 68, 0.1);
+      --highlight-bg: rgba(79, 70, 229, 0.2);
+      --highlight-border: rgba(79, 70, 229, 0.5);
+      --gradient-start: #4f46e5;
+      --gradient-end: #7c3aed;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 8px 48px rgba(0, 0, 0, 0.6);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.5px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .logo-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .logo-text p {
+      font-size: 11px;
+      color: var(--text-secondary);
+      letter-spacing: 0.3px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-toggle {
+      display: flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      padding: 5px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .badge {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 52px 24px 40px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      color: #818cf8;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h2 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #f0f0f5 0%, #9090aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      letter-spacing: 0.3px;
+    }
+
+    /* MAIN LAYOUT */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* API KEY SECTION */
+    .api-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .api-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--warning-bg);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .api-label {
+      flex: 0 0 auto;
+    }
+
+    .api-label strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .api-label span {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .api-input-wrap {
+      flex: 1;
+      display: flex;
+      gap: 8px;
+      min-width: 240px;
+    }
+
+    .api-input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .api-input:focus { border-color: var(--border-focus); }
+
+    .api-save-btn {
+      padding: 10px 18px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .api-save-btn:hover { background: var(--accent-hover); }
+
+    .api-saved {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* OPTIONS BAR */
+    .options-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .option-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .select-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239090aa' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+
+    .select-input:focus { border-color: var(--border-focus); }
+
+    .companies-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .company-chip {
+      padding: 5px 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .company-chip:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .company-chip.selected {
+      background: var(--accent-glow);
+      border-color: var(--border-focus);
+      color: #818cf8;
+    }
+
+    /* INPUT GRID */
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .input-grid { grid-template-columns: 1fr; }
+    }
+
+    .input-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .input-card:focus-within {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .input-card-header {
+      padding: 14px 16px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .input-icon {
+      font-size: 15px;
+    }
+
+    .input-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .input-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      resize: none;
+      padding: 16px;
+      min-height: 260px;
+    }
+
+    .textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* OPTIONAL FIELDS */
+    .optional-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .field-wrap {
+      position: relative;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .text-input:focus { border-color: var(--border-focus); }
+
+    .text-input::placeholder { color: var(--text-muted); }
+
+    /* SUBMIT BUTTON */
+    .submit-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .submit-btn {
+      position: relative;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 48px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.25s;
+      letter-spacing: -0.2px;
+      box-shadow: 0 4px 20px rgba(79, 70, 229, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 240px;
+      justify-content: center;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(79, 70, 229, 0.5);
+    }
+
+    .submit-btn:active:not(:disabled) { transform: translateY(0); }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ERROR */
+    .error-box {
+      background: var(--error-bg);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      color: #fca5a5;
+      font-size: 13px;
+      margin-bottom: 24px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .error-box.visible { display: flex; }
+
+    /* OUTPUT */
+    .output-section {
+      display: none;
+    }
+
+    .output-section.visible { display: block; }
+
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .output-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .output-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 8px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn:hover {
+      border-color: var(--border-focus);
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .action-btn.success {
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .output-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .output-grid { grid-template-columns: 1fr; }
+    }
+
+    .resume-output {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .resume-output-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .file-tabs {
+      display: flex;
+      gap: 2px;
+    }
+
+    .file-tab {
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .file-tab.active {
+      background: var(--accent-glow);
+      color: #818cf8;
+    }
+
+    .resume-content {
+      padding: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 400px;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .resume-content::-webkit-scrollbar { width: 4px; }
+    .resume-content::-webkit-scrollbar-track { background: transparent; }
+    .resume-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .kw-highlight {
+      background: var(--highlight-bg);
+      border-bottom: 1.5px solid var(--highlight-border);
+      border-radius: 3px;
+      color: #a5b4fc;
+      padding: 0 1px;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .score-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .score-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .score-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .score-number {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .score-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .score-bar-track {
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 50px;
+      margin: 14px 0 8px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+      border-radius: 50px;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 0%;
+    }
+
+    .keywords-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .keywords-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .kw-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .kw-list::-webkit-scrollbar { width: 3px; }
+    .kw-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    .kw-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      transition: background 0.15s;
+    }
+
+    .kw-item:hover { background: var(--bg-hover); }
+
+    .kw-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .kw-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 50px;
+      letter-spacing: 0.3px;
+    }
+
+    .kw-badge.added {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .kw-badge.present {
+      background: var(--accent-glow);
+      color: #818cf8;
+      border: 1px solid rgba(79, 70, 229, 0.2);
+    }
+
+    .suggestions-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .suggestions-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .suggestion-item {
+      display: flex;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .suggestion-item:last-child { border-bottom: none; }
+
+    .suggestion-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warning);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .footer a { color: var(--text-secondary); text-decoration: none; }
+    .footer a:hover { color: var(--text-primary); }
+
+    /* LOADING OVERLAY */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .loading-overlay.visible { display: flex; }
+
+    .loading-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 40px;
+      text-align: center;
+      max-width: 340px;
+    }
+
+    .loading-spinner-big {
+      width: 48px;
+      height: 48px;
+      border: 3px solid rgba(79, 70, 229, 0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    .loading-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .loading-steps {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .loading-step.active {
+      color: var(--accent-hover);
+    }
+
+    /* RESPONSIVENESS */
+    @media (max-width: 640px) {
+      .header-inner { gap: 8px; }
+      .hero { padding: 32px 16px 24px; }
+      .hero-stats { gap: 20px; }
+      .main { padding: 0 16px 60px; }
+      .options-bar { grid-template-columns: 1fr 1fr; }
+      .optional-fields { grid-template-columns: 1fr 1fr; }
+      .api-section { flex-direction: column; align-items: flex-start; }
+      .api-input-wrap { width: 100%; }
+      .badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-card">
+    <div class="loading-spinner-big"></div>
+    <div class="loading-title" id="loadingTitle">Rewriting your resume...</div>
+    <div class="loading-steps">
+      <div class="loading-step" id="step1">🔍 Analysing job description...</div>
+      <div class="loading-step" id="step2">🎯 Extracting ATS keywords...</div>
+      <div class="loading-step" id="step3">✍️ Rewriting for Indian ATS...</div>
+      <div class="loading-step" id="step4">✅ Optimising keyword density...</div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-group">
+      <div class="logo-mark">AL</div>
+      <div class="logo-text">
+        <h1>ATS Resume Rewriter</h1>
+        <p class="tagline-text">Built for India's job market</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="badge">Free · No Login</span>
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btnEN" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btnHI" onclick="setLang('hi')">हि</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    <span>🇮🇳</span>
+    <span class="hero-eyebrow-text">Naukri · TCS · Infosys · HDFC Bank</span>
+  </div>
+  <h2 class="hero-heading">Your Resume, Rewritten<br>for Indian ATS Systems</h2>
+  <p class="hero-subtext">Paste your resume and job description. Get it rewritten with the exact keywords Indian ATS systems are looking for. Free. No account. Works in seconds.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">ATS Systems</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Indian Keywords</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Languages</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">₹0</div>
+      <div class="stat-label">Cost</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- API KEY -->
+  <div class="api-section" id="apiSection">
+    <div class="api-icon">🔑</div>
+    <div class="api-label">
+      <strong class="api-key-label">Anthropic API Key</strong>
+      <span class="api-key-hint">Free tier works. Saved locally, never sent to our servers.</span>
+    </div>
+    <div class="api-input-wrap">
+      <input type="password" class="api-input" id="apiKeyInput" placeholder="sk-ant-api03-..." autocomplete="off">
+      <button class="api-save-btn" onclick="saveApiKey()" id="apiSaveBtn">Save Key</button>
+    </div>
+  </div>
+
+  <!-- OPTIONS -->
+  <div class="options-bar">
+    <div class="option-group">
+      <div class="option-label sector-label">Sector / Domain</div>
+      <select class="select-input" id="sectorSelect">
+        <option value="IT_SERVICES">IT Services (TCS, Infosys, Wipro)</option>
+        <option value="BANKING">Banking (HDFC, ICICI, Axis, SBI)</option>
+        <option value="GENERAL">General / Other</option>
+      </select>
+    </div>
+    <div class="option-group">
+      <div class="option-label level-label">Experience Level</div>
+      <select class="select-input" id="levelSelect">
+        <option value="FRESHER">Fresher / 0–2 Years</option>
+        <option value="MID" selected>Mid-Level / 2–7 Years</option>
+        <option value="SENIOR">Senior / 7+ Years</option>
+      </select>
+    </div>
+    <div class="option-group">
+      <div class="option-label companies-label">Target Companies</div>
+      <div class="companies-grid" id="companiesGrid">
+        <div class="company-chip selected" data-co="TCS" onclick="toggleCompany(this)">TCS</div>
+        <div class="company-chip" data-co="Infosys" onclick="toggleCompany(this)">Infosys</div>
+        <div class="company-chip" data-co="Wipro" onclick="toggleCompany(this)">Wipro</div>
+        <div class="company-chip" data-co="HDFC" onclick="toggleCompany(this)">HDFC</div>
+        <div class="company-chip" data-co="ICICI" onclick="toggleCompany(this)">ICICI</div>
+        <div class="company-chip" data-co="HCL" onclick="toggleCompany(this)">HCL</div>
+        <div class="company-chip" data-co="Naukri" onclick="toggleCompany(this)">Naukri</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUT GRID -->
+  <div class="input-grid">
+    <div class="input-card">
+      <div class="input-card-header">
+        <span class="input-icon">📄</span>
+        <span class="input-title resume-input-label">Your Current Resume</span>
+        <span class="input-hint resume-hint">Paste plain text</span>
+      </div>
+      <textarea class="textarea" id="resumeInput" placeholder="Paste your resume here as plain text. Include all sections: experience, skills, education, certifications..."></textarea>
+    </div>
+    <div class="input-card">
+      <div class="input-card-header">
+        <span class="input-icon">💼</span>
+        <span class="input-title jd-input-label">Job Description</span>
+        <span class="input-hint jd-hint">Paste full JD</span>
+      </div>
+      <textarea class="textarea" id="jdInput" placeholder="Paste the full job description here. The more complete, the better the keyword extraction..."></textarea>
+    </div>
+  </div>
+
+  <!-- OPTIONAL FIELDS -->
+  <div class="optional-fields">
+    <div class="field-wrap">
+      <label class="field-label ctc-label">Current CTC</label>
+      <input type="text" class="text-input" id="currentCTC" placeholder="e.g. ₹12 LPA">
+    </div>
+    <div class="field-wrap">
+      <label class="field-label expected-ctc-label">Expected CTC</label>
+      <input type="text" class="text-input" id="expectedCTC" placeholder="e.g. ₹18 LPA">
+    </div>
+    <div class="field-wrap">
+      <label class="field-label notice-label">Notice Period</label>
+      <input type="text" class="text-input" id="noticePeriod" placeholder="e.g. 30 days / Immediate">
+    </div>
+    <div class="field-wrap">
+      <label class="field-label location-label">Current Location</label>
+      <input type="text" class="text-input" id="currentLocation" placeholder="e.g. Bengaluru, Karnataka">
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-row">
+    <button class="submit-btn" id="submitBtn" onclick="rewriteResume()">
+      <span id="btnIcon">✨</span>
+      <span id="btnText" class="submit-btn-text">Rewrite for Indian ATS</span>
+    </button>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-box" id="errorBox">
+    <span>⚠️</span>
+    <span id="errorMsg"></span>
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="output-section" id="outputSection">
+    <div class="output-header">
+      <div class="output-title">
+        <span>✅</span>
+        <span class="output-title-text">ATS-Optimised Resume</span>
+      </div>
+      <div class="output-actions">
+        <button class="action-btn" id="copyBtn" onclick="copyResume()">
+          <span id="copyIcon">📋</span>
+          <span id="copyText" class="copy-text">Copy</span>
+        </button>
+        <button class="action-btn" onclick="downloadResume()">
+          <span>⬇️</span>
+          <span class="download-text">Download .txt</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="output-grid">
+      <div class="resume-output">
+        <div class="resume-output-header">
+          <div class="file-tabs">
+            <div class="file-tab active">resume.txt</div>
+          </div>
+          <span style="font-size:11px;color:var(--text-muted);" class="keywords-highlighted-label">Keywords highlighted</span>
+        </div>
+        <div class="resume-content" id="resumeContent"></div>
+      </div>
+
+      <div class="sidebar">
+        <div class="score-card">
+          <div class="score-header">
+            <span class="score-title ats-score-label">ATS Score</span>
+          </div>
+          <div class="score-number" id="scoreNumber">0</div>
+          <div class="score-label ats-score-desc">keyword compatibility</div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" id="scoreBar"></div>
+          </div>
+        </div>
+
+        <div class="keywords-card">
+          <div class="keywords-title keywords-injected-label">Keywords Injected</div>
+          <div class="kw-list" id="kwList"></div>
+        </div>
+
+        <div class="suggestions-card" id="suggestionsCard">
+          <div class="suggestions-title next-steps-label">Next Steps</div>
+          <div id="suggestionsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Built by <a href="https://github.com/arclabs-ai" target="_blank">Arc Labs</a> · Open source · Free forever ·
+    <a href="https://github.com/arclabs-ai/ats-resume-rewriter" target="_blank">GitHub</a>
+  </p>
+  <p style="margin-top:6px;">Uses Claude AI · Your resume is never stored · API key stays in your browser</p>
+</footer>
+
+<script>
+// ===========================
+// ATS RESUME REWRITER v1.0
+// Built by Arc Labs — nullbuild.arclabs.dev
+// Indian job market optimised
+// ===========================
+
+const TRANSLATIONS = {
+  en: {
+    tagline: "Built for India's job market",
+    eyebrow: "Naukri · TCS · Infosys · HDFC Bank",
+    heading: "Your Resume, Rewritten<br>for Indian ATS Systems",
+    subtext: "Paste your resume and job description. Get it rewritten with the exact keywords Indian ATS systems are looking for. Free. No account. Works in seconds.",
+    apiKeyLabel: "Anthropic API Key",
+    apiKeyHint: "Free tier works. Saved locally, never sent to our servers.",
+    apiSaveBtn: "Save Key",
+    sectorLabel: "Sector / Domain",
+    levelLabel: "Experience Level",
+    companiesLabel: "Target Companies",
+    resumeInputLabel: "Your Current Resume",
+    resumeHint: "Paste plain text",
+    jdInputLabel: "Job Description",
+    jdHint: "Paste full JD",
+    ctcLabel: "Current CTC",
+    expectedCtcLabel: "Expected CTC",
+    noticeLabel: "Notice Period",
+    locationLabel: "Current Location",
+    submitBtnText: "Rewrite for Indian ATS",
+    outputTitle: "ATS-Optimised Resume",
+    copyText: "Copy",
+    downloadText: "Download .txt",
+    atsScoreLabel: "ATS Score",
+    atsScoreDesc: "keyword compatibility",
+    keywordsInjectedLabel: "Keywords Injected",
+    nextStepsLabel: "Next Steps",
+    keywordsHighlightedLabel: "Keywords highlighted",
+    loadingTitle: "Rewriting your resume...",
+    step1: "🔍 Analysing job description...",
+    step2: "🎯 Extracting ATS keywords...",
+    step3: "✍️ Rewriting for Indian ATS...",
+    step4: "✅ Optimising keyword density...",
+    errNoKey: "Please enter your Anthropic API key first.",
+    errNoResume: "Please paste your resume.",
+    errNoJD: "Please paste the job description.",
+    errAPI: "API error",
+    copiedText: "Copied!",
+    addedBadge: "ADDED",
+    presentBadge: "PRESENT",
+    resumePlaceholder: "Paste your resume here as plain text. Include all sections: experience, skills, education, certifications...",
+    jdPlaceholder: "Paste the full job description here. The more complete, the better the keyword extraction...",
+    ctcPlaceholder: "e.g. ₹12 LPA",
+    expectedCtcPlaceholder: "e.g. ₹18 LPA",
+    noticePlaceholder: "e.g. 30 days / Immediate",
+    locationPlaceholder: "e.g. Bengaluru, Karnataka"
+  },
+  hi: {
+    tagline: "भारत के जॉब मार्केट के लिए बनाया गया",
+    eyebrow: "Naukri · TCS · Infosys · HDFC Bank",
+    heading: "आपका Resume, Indian ATS के<br>लिए फिर से लिखा गया",
+    subtext: "अपना resume और job description paste करें। Indian ATS सिस्टम के लिए जरूरी keywords के साथ rewrite पाएं। Free। कोई account नहीं।",
+    apiKeyLabel: "Anthropic API Key",
+    apiKeyHint: "Free tier काम करता है। Locally save होता है, हमारे server पर नहीं।",
+    apiSaveBtn: "Key सेव करें",
+    sectorLabel: "Sector / Domain",
+    levelLabel: "Experience Level",
+    companiesLabel: "Target Companies",
+    resumeInputLabel: "आपका मौजूदा Resume",
+    resumeHint: "Plain text paste करें",
+    jdInputLabel: "Job Description",
+    jdHint: "पूरी JD paste करें",
+    ctcLabel: "Current CTC",
+    expectedCtcLabel: "Expected CTC",
+    noticeLabel: "Notice Period",
+    locationLabel: "Current Location",
+    submitBtnText: "Indian ATS के लिए Rewrite करें",
+    outputTitle: "ATS-Optimised Resume",
+    copyText: "Copy करें",
+    downloadText: "Download .txt",
+    atsScoreLabel: "ATS Score",
+    atsScoreDesc: "keyword compatibility",
+    keywordsInjectedLabel: "Keywords Injected",
+    nextStepsLabel: "अगले कदम",
+    keywordsHighlightedLabel: "Keywords highlight किए गए",
+    loadingTitle: "Resume rewrite हो रहा है...",
+    step1: "🔍 Job description analyse हो रही है...",
+    step2: "🎯 ATS keywords निकाले जा रहे हैं...",
+    step3: "✍️ Indian ATS के लिए rewrite हो रहा है...",
+    step4: "✅ Keyword density optimize हो रही है...",
+    errNoKey: "कृपया पहले Anthropic API key enter करें।",
+    errNoResume: "कृपया अपना resume paste करें।",
+    errNoJD: "कृपया job description paste करें।",
+    errAPI: "API error",
+    copiedText: "Copy हो गया!",
+    addedBadge: "जोड़ा",
+    presentBadge: "मौजूद",
+    resumePlaceholder: "अपना resume यहाँ plain text में paste करें। सभी sections शामिल करें: experience, skills, education...",
+    jdPlaceholder: "पूरी job description यहाँ paste करें। जितनी complete होगी, keywords उतने अच्छे निकलेंगे...",
+    ctcPlaceholder: "जैसे ₹12 LPA",
+    expectedCtcPlaceholder: "जैसे ₹18 LPA",
+    noticePlaceholder: "जैसे 30 दिन / Immediate",
+    locationPlaceholder: "जैसे Bengaluru, Karnataka"
+  }
+};
+
+// ATS keyword database for Indian market
+const ATS_KEYWORDS = {
+  IT_SERVICES: {
+    core: ['Agile', 'Scrum', 'SDLC', 'Java', 'Python', 'SQL', 'AWS', 'Azure', 'DevOps', 'CI/CD', 'Git', 'Microservices', 'REST API', 'Spring Boot', 'Docker', 'Kubernetes', 'Jenkins', 'Maven', 'React', 'Angular', 'Node.js', 'MongoDB', 'MySQL', 'Oracle', 'Kafka', 'Redis'],
+    company: {
+      'TCS': ['TCS iBegin', 'Digital Transformation', 'Enterprise Solutions', 'BFSI Domain'],
+      'Infosys': ['Digital Navigation', 'Automation', 'AI-first', 'Infosys Cobalt'],
+      'Wipro': ['FullStride Cloud', 'Digital Operations', 'Agile Workspace'],
+      'HCL': ['Mode 1-2-3', 'DRYiCE', 'Cloud Smart'],
+    }
+  },
+  BANKING: {
+    core: ['KYC', 'AML', 'Credit Analysis', 'Risk Management', 'Compliance', 'Basel Norms', 'RBI Guidelines', 'Digital Banking', 'Core Banking', 'Finacle', 'NPA Management', 'CASA', 'Trade Finance', 'NEFT', 'RTGS', 'UPI', 'Retail Banking', 'Corporate Banking'],
+    company: {
+      'HDFC': ['HDFC Bank Digital 2.0', 'Retail Assets', 'Liability Products', 'PayZapp'],
+      'ICICI': ['iMobile', 'API Banking', 'Insta Banking'],
+    }
+  },
+  GENERAL: {
+    core: ['Project Management', 'Stakeholder Management', 'Process Improvement', 'Data Analysis', 'Team Leadership', 'Communication', 'Problem Solving', 'MS Office', 'Excel', 'PowerPoint'],
+    company: {}
+  }
+};
+
+const SYSTEM_PROMPT = `You are an elite ATS (Applicant Tracking System) optimisation specialist for the Indian job market with deep knowledge of:
+
+**NAUKRI FASTFORWARD ALGORITHM:**
+- First 250 characters of Professional Summary are CRITICAL — primary skills must appear here
+- Include years of experience in first sentence of summary
+- Repeat primary skills 2–3 times naturally across the resume
+- Both acronym and full form required: e.g. "AWS (Amazon Web Services)"
+- Notice period and location preferences must appear in summary
+- Match job title with JD by at least 70% using standard titles ("Software Engineer" not "Coding Ninja")
+
+**TCS iBEGIN ATS:**
+- Single-column layout ONLY — no tables, no columns, no graphics
+- Standard section headers: Professional Summary, Technical Skills, Professional Experience, Education, Certifications
+- Arial, Calibri or Times New Roman font (12pt content, 14–16pt headers)
+- Margins: 0.5–1 inch. No headers/footers.
+- For TCS: Include "SDLC", "Agile", "Digital Transformation", client domain keywords
+- Quantify every achievement: team size, revenue, percentage improvements, timelines
+
+**INFOSYS ATS:**
+- Emphasise "Digital Navigation", automation, AI initiatives
+- Include: Infosys Lex, Springboard, Cobalt references if applicable
+- Format: Chronological, reverse order, British English throughout
+- Add "client-facing", "onsite readiness", "multi-domain experience"
+
+**HDFC BANK / BANKING ATS:**
+- Mandatory fields: Current Designation, Current Company, Current CTC, Notice Period
+- Date format: MM/YYYY (02/2022 — 03/2024)
+- Quantify in INR: ₹X lakhs/crores revenue, X% NPA reduction, X customers served
+- Regulatory certifications: JAIIB, CAIIB, NCFM, CFP — list prominently
+- Compliance terms: KYC, AML, Basel III, RBI guidelines MUST appear
+
+**CRITICAL RULES — NEVER BREAK:**
+1. NEVER fabricate experience, skills, qualifications, or metrics
+2. Use British English: optimise, colour, centre, organisation, programme
+3. Every achievement must have a number: % improvement, team size, revenue, timeline
+4. No tables, no charts, no graphics — plain text only
+5. Section headers: Professional Summary | Technical Skills | Professional Experience | Education | Certifications | Projects
+
+**KEYWORD INJECTION FORMAT:**
+After the rewritten resume, append a JSON block:
+\`\`\`json
+{
+  "ats_score": <number 0-100>,
+  "keywords_added": ["keyword1", "keyword2", ...],
+  "keywords_present": ["keyword1", "keyword2", ...],
+  "suggestions": ["suggestion1", "suggestion2", ...]
+}
+\`\`\``;
+
+// State
+let currentLang = 'en';
+let outputRaw = '';
+let keywordsData = null;
+
+// Init
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('arc_api_key');
+  if (saved) {
+    document.getElementById('apiKeyInput').value = saved;
+    showApiSaved();
+  }
+  applyTranslations();
+});
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.setAttribute('data-lang', lang);
+  document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+  document.getElementById('btnHI').classList.toggle('active', lang === 'hi');
+  applyTranslations();
+}
+
+function applyTranslations() {
+  const t = TRANSLATIONS[currentLang];
+  const setHTML = (sel, val) => { const el = document.querySelector(sel); if (el) el.innerHTML = val; };
+  const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
+  const setAttr = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
+
+  setText('.tagline-text', t.tagline);
+  setText('.hero-eyebrow-text', t.eyebrow);
+  setHTML('.hero-heading', t.heading);
+  setText('.hero-subtext', t.subtext);
+  setText('.api-key-label', t.apiKeyLabel);
+  setText('.api-key-hint', t.apiKeyHint);
+  document.getElementById('apiSaveBtn').textContent = t.apiSaveBtn;
+  setText('.sector-label', t.sectorLabel);
+  setText('.level-label', t.levelLabel);
+  setText('.companies-label', t.companiesLabel);
+  setText('.resume-input-label', t.resumeInputLabel);
+  setText('.resume-hint', t.resumeHint);
+  setText('.jd-input-label', t.jdInputLabel);
+  setText('.jd-hint', t.jdHint);
+  setText('.ctc-label', t.ctcLabel);
+  setText('.expected-ctc-label', t.expectedCtcLabel);
+  setText('.notice-label', t.noticeLabel);
+  setText('.location-label', t.locationLabel);
+  setText('.submit-btn-text', t.submitBtnText);
+  setText('.output-title-text', t.outputTitle);
+  setText('.copy-text', t.copyText);
+  setText('.download-text', t.downloadText);
+  setText('.ats-score-label', t.atsScoreLabel);
+  setText('.ats-score-desc', t.atsScoreDesc);
+  setText('.keywords-injected-label', t.keywordsInjectedLabel);
+  setText('.next-steps-label', t.nextStepsLabel);
+  setText('.keywords-highlighted-label', t.keywordsHighlightedLabel);
+  setAttr('#resumeInput', 'placeholder', t.resumePlaceholder);
+  setAttr('#jdInput', 'placeholder', t.jdPlaceholder);
+  setAttr('#currentCTC', 'placeholder', t.ctcPlaceholder);
+  setAttr('#expectedCTC', 'placeholder', t.expectedCtcPlaceholder);
+  setAttr('#noticePeriod', 'placeholder', t.noticePlaceholder);
+  setAttr('#currentLocation', 'placeholder', t.locationPlaceholder);
+
+  // Update loading overlay if visible
+  const lo = document.getElementById('loadingTitle');
+  if (lo) lo.textContent = t.loadingTitle;
+  ['step1','step2','step3','step4'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = t[id];
+  });
+}
+
+function saveApiKey() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  if (!key) return;
+  localStorage.setItem('arc_api_key', key);
+  showApiSaved();
+}
+
+function showApiSaved() {
+  const btn = document.getElementById('apiSaveBtn');
+  const original = TRANSLATIONS[currentLang].apiSaveBtn;
+  btn.textContent = '✓ Saved';
+  btn.style.background = 'var(--success)';
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.style.background = '';
+  }, 2000);
+}
+
+function toggleCompany(el) {
+  el.classList.toggle('selected');
+}
+
+function getSelectedCompanies() {
+  return Array.from(document.querySelectorAll('.company-chip.selected')).map(c => c.dataset.co);
+}
+
+function showError(msg) {
+  const box = document.getElementById('errorBox');
+  document.getElementById('errorMsg').textContent = msg;
+  box.classList.add('visible');
+  setTimeout(() => box.classList.remove('visible'), 8000);
+}
+
+function setLoading(on) {
+  const overlay = document.getElementById('loadingOverlay');
+  const btn = document.getElementById('submitBtn');
+  if (on) {
+    overlay.classList.add('visible');
+    btn.disabled = true;
+    animateSteps();
+  } else {
+    overlay.classList.remove('visible');
+    btn.disabled = false;
+  }
+}
+
+function animateSteps() {
+  const steps = ['step1','step2','step3','step4'];
+  let i = 0;
+  steps.forEach(id => document.getElementById(id).classList.remove('active'));
+  const t = TRANSLATIONS[currentLang];
+  document.getElementById('loadingTitle').textContent = t.loadingTitle;
+
+  const iv = setInterval(() => {
+    if (i > 0) document.getElementById(steps[i-1]).classList.remove('active');
+    if (i < steps.length) {
+      document.getElementById(steps[i]).classList.add('active');
+      i++;
+    } else {
+      clearInterval(iv);
+    }
+  }, 900);
+}
+
+async function rewriteResume() {
+  const t = TRANSLATIONS[currentLang];
+  const apiKey = localStorage.getItem('arc_api_key') || document.getElementById('apiKeyInput').value.trim();
+  const resume = document.getElementById('resumeInput').value.trim();
+  const jd = document.getElementById('jdInput').value.trim();
+  const sector = document.getElementById('sectorSelect').value;
+  const level = document.getElementById('levelSelect').value;
+  const companies = getSelectedCompanies();
+  const currentCTC = document.getElementById('currentCTC').value.trim();
+  const expectedCTC = document.getElementById('expectedCTC').value.trim();
+  const noticePeriod = document.getElementById('noticePeriod').value.trim();
+  const location = document.getElementById('currentLocation').value.trim();
+
+  if (!apiKey) return showError(t.errNoKey);
+  if (!resume) return showError(t.errNoResume);
+  if (!jd) return showError(t.errNoJD);
+
+  document.getElementById('errorBox').classList.remove('visible');
+  document.getElementById('outputSection').classList.remove('visible');
+
+  // Build context
+  const sectorKws = ATS_KEYWORDS[sector] || ATS_KEYWORDS.GENERAL;
+  let companyKws = [];
+  companies.forEach(co => {
+    if (sectorKws.company && sectorKws.company[co]) companyKws = companyKws.concat(sectorKws.company[co]);
+  });
+
+  const contextLines = [];
+  if (level) contextLines.push(`Experience Level: ${level}`);
+  if (companies.length) contextLines.push(`Target Companies: ${companies.join(', ')}`);
+  if (currentCTC) contextLines.push(`Current CTC: ${currentCTC}`);
+  if (expectedCTC) contextLines.push(`Expected CTC: ${expectedCTC}`);
+  if (noticePeriod) contextLines.push(`Notice Period: ${noticePeriod}`);
+  if (location) contextLines.push(`Current Location: ${location}`);
+  contextLines.push(`Sector: ${sector}`);
+  contextLines.push(`Optimise for Naukri FastForward, TCS iBegin, ${sector === 'BANKING' ? 'HDFC Bank, ICICI Bank ATS' : 'Infosys, Wipro hiring ATS'}`);
+
+  const langInstr = currentLang === 'hi'
+    ? '\n\nLANGUAGE: Write the Professional Summary and soft skill descriptions in Hinglish (Roman script Hindi, e.g. "Mere paas 5 saal ka experience hai"). Keep ALL technical terms, company names, designations, tools, and technologies in English. Add "Notice Period: X" and "Immediate joining available hai" if applicable.'
+    : '\n\nLANGUAGE: Write in professional British English (optimise, colour, organisation, programme).';
+
+  const userPrompt = `OPTIMISATION CONTEXT:
+${contextLines.join('\n')}
+
+JOB DESCRIPTION:
+${jd}
+
+RESUME TO REWRITE:
+${resume}
+
+INSTRUCTIONS:
+1. Rewrite the resume to maximise ATS compatibility for Indian systems listed above.
+2. Professional Summary: 3–4 lines. First 250 chars must include primary skills + years of experience.
+3. Technical Skills: Comma-separated. Include all relevant keywords from JD + sector defaults.
+4. Experience: Reverse chronological. Each bullet = Action verb + Task + Metric. Include technologies in brackets.
+5. Keep the candidate's actual experience, companies, dates and qualifications — do NOT invent.
+6. Inject these sector-specific keywords naturally: ${[...sectorKws.core.slice(0,15), ...companyKws.slice(0,5)].join(', ')}
+${langInstr}
+
+After the resume, include:
+\`\`\`json
+{
+  "ats_score": <0-100>,
+  "keywords_added": ["keyword1", "keyword2"],
+  "keywords_present": ["keyword1"],
+  "suggestions": ["tip1", "tip2", "tip3"]
+}
+\`\`\``;
+
+  setLoading(true);
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 4096,
+        system: SYSTEM_PROMPT,
+        messages: [{ role: 'user', content: userPrompt }]
+      })
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.error?.message || `${t.errAPI}: ${resp.status}`);
+    }
+
+    const data = await resp.json();
+    const raw = data.content?.[0]?.text || '';
+    outputRaw = raw;
+    processOutput(raw, sector, currentLang);
+
+  } catch (err) {
+    showError(err.message || 'Something went wrong. Check your API key and try again.');
+  } finally {
+    setLoading(false);
+  }
+}
+
+function processOutput(raw, sector, lang) {
+  const t = TRANSLATIONS[lang];
+  // Extract JSON block
+  const jsonMatch = raw.match(/```json\s*([\s\S]*?)```/);
+  let parsed = null;
+  let resumeText = raw;
+
+  if (jsonMatch) {
+    try {
+      parsed = JSON.parse(jsonMatch[1]);
+      resumeText = raw.replace(/```json[\s\S]*?```/, '').trim();
+    } catch (e) {}
+  }
+
+  keywordsData = parsed;
+
+  // Highlight keywords in resume
+  const allKws = parsed
+    ? [...(parsed.keywords_added || []), ...(parsed.keywords_present || [])]
+    : [];
+
+  const highlighted = highlightKeywords(escapeHTML(resumeText), allKws);
+  document.getElementById('resumeContent').innerHTML = highlighted;
+
+  // Score
+  const score = parsed?.ats_score || estimateScore(resumeText, sector);
+  animateScore(score);
+
+  // Keywords list
+  const kwListEl = document.getElementById('kwList');
+  kwListEl.innerHTML = '';
+  if (parsed) {
+    (parsed.keywords_added || []).forEach(kw => {
+      kwListEl.appendChild(kwItem(kw, 'added', t.addedBadge));
+    });
+    (parsed.keywords_present || []).forEach(kw => {
+      kwListEl.appendChild(kwItem(kw, 'present', t.presentBadge));
+    });
+  }
+
+  // Suggestions
+  const suggEl = document.getElementById('suggestionsList');
+  suggEl.innerHTML = '';
+  if (parsed?.suggestions?.length) {
+    parsed.suggestions.forEach(s => {
+      const div = document.createElement('div');
+      div.className = 'suggestion-item';
+      div.innerHTML = `<div class="suggestion-dot"></div><span>${escapeHTML(s)}</span>`;
+      suggEl.appendChild(div);
+    });
+    document.getElementById('suggestionsCard').style.display = '';
+  } else {
+    document.getElementById('suggestionsCard').style.display = 'none';
+  }
+
+  document.getElementById('outputSection').classList.add('visible');
+  document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function kwItem(text, type, badge) {
+  const div = document.createElement('div');
+  div.className = 'kw-item';
+  div.innerHTML = `<span class="kw-name">${escapeHTML(text)}</span><span class="kw-badge ${type}">${badge}</span>`;
+  return div;
+}
+
+function highlightKeywords(html, keywords) {
+  if (!keywords.length) return html;
+  const sorted = [...keywords].sort((a, b) => b.length - a.length);
+  let result = html;
+  sorted.forEach(kw => {
+    if (!kw || kw.length < 2) return;
+    const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`\\b(${escaped})\\b`, 'gi');
+    result = result.replace(regex, '<span class="kw-highlight">$1</span>');
+  });
+  return result;
+}
+
+function estimateScore(text, sector) {
+  const kws = ATS_KEYWORDS[sector]?.core || [];
+  const lower = text.toLowerCase();
+  const found = kws.filter(k => lower.includes(k.toLowerCase()));
+  return Math.min(Math.round((found.length / Math.max(kws.length, 1)) * 100), 95);
+}
+
+function animateScore(target) {
+  const numEl = document.getElementById('scoreNumber');
+  const barEl = document.getElementById('scoreBar');
+  let current = 0;
+  const step = target / 40;
+  const iv = setInterval(() => {
+    current = Math.min(current + step, target);
+    numEl.textContent = Math.round(current);
+    if (current >= target) clearInterval(iv);
+  }, 30);
+  setTimeout(() => { barEl.style.width = target + '%'; }, 100);
+}
+
+function escapeHTML(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function getCleanText() {
+  return outputRaw.replace(/```json[\s\S]*?```/, '').trim();
+}
+
+async function copyResume() {
+  const t = TRANSLATIONS[currentLang];
+  try {
+    await navigator.clipboard.writeText(getCleanText());
+    const btn = document.getElementById('copyBtn');
+    document.getElementById('copyIcon').textContent = '✅';
+    document.getElementById('copyText').textContent = t.copiedText;
+    btn.classList.add('success');
+    setTimeout(() => {
+      document.getElementById('copyIcon').textContent = '📋';
+      document.getElementById('copyText').textContent = t.copyText;
+      btn.classList.remove('success');
+    }, 2500);
+  } catch (e) {}
+}
+
+function downloadResume() {
+  const text = getCleanText();
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ats-optimised-resume-${currentLang}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
